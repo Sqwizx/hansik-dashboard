@@ -10,9 +10,10 @@ interface KPICardProps {
   sub: string
   icon: LucideIcon
   delay?: number
+  glass?: boolean
 }
 
-export default function KPICard({ label, value, change, positive, sub, icon: Icon, delay = 0 }: KPICardProps) {
+export default function KPICard({ label, value, change, positive, sub, icon: Icon, delay = 0, glass = false }: KPICardProps) {
   const cardRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -29,7 +30,15 @@ export default function KPICard({ label, value, change, positive, sub, icon: Ico
     <div
       ref={cardRef}
       className="rounded-xl p-4 flex flex-col gap-3"
-      style={{ background: '#161B27', border: '1px solid #1F2937' }}
+      style={
+        glass
+          ? {
+              background: 'rgba(255,255,255,0.05)',
+              backdropFilter: 'blur(12px)',
+              border: '1px solid rgba(255,255,255,0.1)',
+            }
+          : { background: '#161B27', border: '1px solid #1F2937' }
+      }
     >
       <div className="flex items-center justify-between">
         <span className="text-xs font-medium" style={{ color: 'rgba(229,231,235,0.5)' }}>{label}</span>

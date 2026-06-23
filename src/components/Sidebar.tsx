@@ -1,15 +1,16 @@
 import { useRef, useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { gsap } from 'gsap'
 import { LayoutDashboard, TrendingUp, UtensilsCrossed, MapPin, Calendar, ShoppingBag, Settings, ChevronLeft, ChevronRight } from 'lucide-react'
 
 const navItems = [
-  { icon: LayoutDashboard, label: 'Dashboard', active: true },
-  { icon: TrendingUp, label: 'Revenue', active: false },
-  { icon: UtensilsCrossed, label: 'Menu', active: false },
-  { icon: MapPin, label: 'Locations', active: false },
-  { icon: Calendar, label: 'Reservations', active: false },
-  { icon: ShoppingBag, label: 'Orders', active: false },
-  { icon: Settings, label: 'Settings', active: false },
+  { icon: LayoutDashboard, label: 'Dashboard', path: '/' },
+  { icon: TrendingUp, label: 'Revenue', path: '/revenue' },
+  { icon: UtensilsCrossed, label: 'Menu', path: '/menu' },
+  { icon: MapPin, label: 'Locations', path: '/locations' },
+  { icon: Calendar, label: 'Reservations', path: '/reservations' },
+  { icon: ShoppingBag, label: 'Orders', path: '/orders' },
+  { icon: Settings, label: 'Settings', path: '/settings' },
 ]
 
 interface SidebarProps {
@@ -19,6 +20,7 @@ interface SidebarProps {
 
 export default function Sidebar({ isOpen, onToggle }: SidebarProps) {
   const sidebarRef = useRef<HTMLDivElement>(null)
+  const location = useLocation()
 
   useEffect(() => {
     gsap.to(sidebarRef.current, {
@@ -47,22 +49,26 @@ export default function Sidebar({ isOpen, onToggle }: SidebarProps) {
 
       {/* Nav */}
       <nav className="flex-1 py-4 space-y-1 px-2 overflow-hidden">
-        {navItems.map(({ icon: Icon, label, active }) => (
-          <div
-            key={label}
-            className="flex items-center gap-3 px-2 py-2.5 rounded-lg cursor-pointer transition-colors duration-150"
-            style={{
-              background: active ? 'rgba(220,38,38,0.15)' : 'transparent',
-              color: active ? '#DC2626' : 'rgba(229,231,235,0.5)',
-              borderLeft: active ? '2px solid #DC2626' : '2px solid transparent',
-            }}
-          >
-            <Icon size={18} className="shrink-0" />
-            <span className={`text-sm font-medium whitespace-nowrap transition-opacity duration-200 ${isOpen ? 'opacity-100' : 'opacity-0'}`}>
-              {label}
-            </span>
-          </div>
-        ))}
+        {navItems.map(({ icon: Icon, label, path }) => {
+          const active = location.pathname === path
+          return (
+            <Link
+              key={label}
+              to={path}
+              className="flex items-center gap-3 px-2 py-2.5 rounded-lg transition-colors duration-150 no-underline"
+              style={{
+                background: active ? 'rgba(220,38,38,0.15)' : 'transparent',
+                color: active ? '#DC2626' : 'rgba(229,231,235,0.5)',
+                borderLeft: active ? '2px solid #DC2626' : '2px solid transparent',
+              }}
+            >
+              <Icon size={18} className="shrink-0" />
+              <span className={`text-sm font-medium whitespace-nowrap transition-opacity duration-200 ${isOpen ? 'opacity-100' : 'opacity-0'}`}>
+                {label}
+              </span>
+            </Link>
+          )
+        })}
       </nav>
 
       {/* User + Toggle */}
